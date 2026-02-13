@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Valentine’s Day, Meriem ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    :root{
+      --pink:#ff4d6d;
+      --soft:#ffd1dc;
+      --dark:#0b0e24;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:#fff;
+      background: radial-gradient(1200px 600px at 50% -10%, #1b1f3b, var(--dark));
+      overflow-x:hidden;
+    }
+    .orb{
+      position:fixed; width:320px;height:320px;border-radius:50%;
+      filter: blur(80px); opacity:.5; z-index:0;
+      background: radial-gradient(circle at 30% 30%, var(--soft), transparent 60%);
+      animation: drift 20s linear infinite alternate;
+    }
+    .orb.o1{left:5%; top:10%}
+    .orb.o2{left:70%; top:60%; animation-duration:26s}
+    @keyframes drift{to{transform: translate(60px,-40px)}}
+
+    .wrap{position:relative; z-index:1; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+    .card{
+      width:min(760px, 100%);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.45);
+      padding:32px 26px 22px;
+    }
+    .steps{display:grid; gap:22px}
+    .step{display:none; animation: rise .8s ease both}
+    .step.active{display:block}
+    @keyframes rise{from{opacity:0; transform: translateY(16px) scale(.98)} to{opacity:1; transform:none}}
+
+    h1{color:var(--soft); font-size:clamp(1.7rem, 3vw, 2.3rem); margin:.2em 0}
+    h2{color:#ffd1dc; margin:.2em 0}
+    p{line-height:1.8; opacity:.95; font-size:clamp(1rem, 2.6vw, 1.06rem)}
+
+    .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      padding:12px 18px; border-radius:999px; border:0; cursor:pointer;
+      background: linear-gradient(135deg, var(--pink), var(--soft));
+      color:#fff; font-weight:600;
+      box-shadow: 0 10px 24px rgba(255,77,109,.35);
+      transition:.2s transform, .2s filter;
+    }
+    .btn.alt{background:transparent; border:1px solid rgba(255,255,255,.35)}
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.05)}
+
+    .hearts span{
+      position:fixed; bottom:-10vh; left:var(--x);
+      font-size:var(--s); opacity:.18; animation: float var(--d) linear infinite; z-index:0;
+    }
+    @keyframes float{to{transform: translateY(-120vh)}}
+    footer{opacity:.65; text-align:center; margin-top:10px; font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+
+  <!-- Music -->
+  <audio id="music" src="love.mp3" autoplay loop></audio>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="steps">
+
+        <!-- Step 1 -->
+        <section class="step active" id="s1">
+          <h1>Happy Valentine’s Day, Meriem ❤️</h1>
+          <p>
+            Today is about love… and you are the first name my heart says.
+            I made this small world for you, so you can feel what you mean to me.
+          </p>
+          <div class="btns">
+            <button class="btn" onclick="go(2)">Open my heart</button>
+            <button class="btn alt" onclick="music.play()">Play music 🎵</button>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step" id="s2">
+          <h2>My feelings for you</h2>
+          <p>
+            Meriem, loving you isn’t loud… it’s deep.
+            It’s in the way I think of you when the day ends,
+            in the way your silence can worry me,
+            and your smile can fix me.
+          </p>
+          <p>
+            If I ever hurt you without knowing, I’m sorry.
+            I don’t want to win arguments… I want to protect what we have.
+          </p>
+          <div class="btns">
+            <button class="btn alt" onclick="go(1)">Back</button>
+            <button class="btn" onclick="go(3)">Keep reading</button>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step" id="s3">
+          <h2>Why you are special to me</h2>
+          <p>
+            It’s not one thing.  
+            It’s the way you exist in my life.
+            One message from you can change my whole mood.
+            One moment with you can stay in my head all day.
+          </p>
+          <p>
+            I don’t want a perfect love.
+            I want a real one… with mistakes, forgiveness, growth, and patience.
+          </p>
+          <div class="btns">
+            <button class="btn alt" onclick="go(2)">Back</button>
+            <button class="btn" onclick="go(4)">My Valentine promise</button>
+          </div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step" id="s4">
+          <h2>My Valentine promise to you</h2>
+          <p>
+            On this Valentine’s Day, I promise to choose you with my actions,
+            not only with my words.  
+            To listen when you’re tired.  
+            To try again when things feel hard.
+          </p>
+          <p>
+            Happy Valentine’s Day, Meriem.  
+            This page is simple… but my love for you is not.
+          </p>
+          <div class="btns">
+            <button class="btn alt" onclick="go(1)">Read again</button>
+            <button class="btn" onclick="confetti()">If this touched your heart 💗</button>
+          </div>
+          <footer>Forever your Valentine 💌</footer>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const music = document.getElementById('music');
+
+    function go(n){
+      document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+      document.getElementById('s'+n).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // floating hearts
+    const hearts = document.getElementById('hearts');
+    for(let i=0;i<28;i++){
+      const s = document.createElement('span');
+      s.textContent = '❤';
+      s.style.setProperty('--x', Math.random()*100+'vw');
+      s.style.setProperty('--s', (14+Math.random()*26)+'px');
+      s.style.setProperty('--d', (8+Math.random()*10)+'s');
+      hearts.appendChild(s);
+    }
+
+    function confetti(){
+      for(let i=0;i<18;i++){
+        const h = document.createElement('span');
+        h.textContent = '💖';
+        h.style.position='fixed';
+        h.style.left = Math.random()*100+'vw';
+        h.style.bottom='-10vh';
+        h.style.fontSize = (16+Math.random()*24)+'px';
+        h.style.opacity=.9;
+        h.style.animation='float 3.5s linear forwards';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), 3600);
+      }
+    }
+  </script>
+</body>
+</html>
